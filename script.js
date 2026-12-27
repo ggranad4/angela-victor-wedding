@@ -32,7 +32,7 @@ duo.addEventListener("click", () => {
     throwPiece(box.left + box.width / 2, box.top + box.height / 2);
   }
 
-  duo.querySelector("svg").animate(
+  duo.querySelector(".letters").animate(
     [
       { transform: "none" },
       { transform: "scale(1.05, 0.88) translateY(6%)" },

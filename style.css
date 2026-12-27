@@ -45,9 +45,17 @@ svg {
   overflow: visible;
 }
 
+.shapes {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
 /* Hero: names above and below the letters on phones, either side on wide screens */
 
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template: "angela" auto "duo" auto "victor" auto "lede" auto / 1fr;
   align-content: center;
@@ -64,8 +72,15 @@ h1 {
   font-size: min(27vw, 17vh);
 }
 
-.angela { grid-area: angela; color: var(--orange); }
-.victor { grid-area: victor; color: var(--blue); }
+.angela { grid-area: angela; color: var(--orange); rotate: -5deg; }
+.victor { grid-area: victor; color: var(--blue); rotate: 4deg; }
+
+.angela,
+.victor {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
 
 /* Read aloud, but not shown */
 .and {
@@ -95,6 +110,36 @@ h1 {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
+
+.duo .cloud {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 112%;
+  height: auto;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  fill: var(--yellow);
+}
+
+.stickers svg {
+  position: absolute;
+  z-index: -1;
+  width: clamp(5rem, 24vmin, 13rem);
+  aspect-ratio: 1;
+}
+
+.flower { fill: var(--white); }
+.middle { fill: var(--orange); }
+.love { fill: var(--orange); }
+
+.s1 { left: -1.5rem; top: 2%; }
+.s2 { right: 5%; top: 3%; scale: 0.7; }
+.s3 { right: -1.5rem; bottom: 2%; }
+.s4 { left: 4%; bottom: 3%; scale: 0.7; }
+.s5 { left: 42%; top: 2%; scale: 0.42; rotate: -14deg; }
+.s6 { left: 45%; bottom: 2%; scale: 0.42; rotate: 12deg; }
 
 .duo:focus-visible {
   outline: 4px solid var(--ink);
@@ -130,10 +175,10 @@ h1 {
 .limb { stroke-width: 78; }
 .char-a .limb { stroke: var(--orange); }
 .char-v .limb { stroke: var(--blue); }
-.belt { stroke: var(--yellow); stroke-width: 30; stroke-linecap: butt; }
+.belt { stroke: var(--pink); stroke-width: 30; stroke-linecap: butt; }
 .leg { stroke: var(--blue); stroke-width: 18; }
 .shoe { fill: var(--ink); }
-.hand { fill: var(--yellow); }
+.hand { fill: var(--pink); }
 .eyes { fill: var(--white); }
 .pupil { fill: var(--ink); }
 .smile { stroke: var(--ink); stroke-width: 6; }
@@ -142,6 +187,8 @@ h1 {
 /* Details: full-screen color panels that stack over each other as you scroll */
 
 .panel {
+  position: relative;
+  background: var(--panel);
   display: grid;
   align-content: center;
   justify-items: center;
@@ -152,8 +199,18 @@ h1 {
   text-align: center;
 }
 
+/* Scalloped top edge, in the panel's own color */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: -1.45rem 0 auto;
+  height: 1.5rem;
+  background: radial-gradient(circle at 50% 100%, var(--panel) 1.45rem, transparent 1.5rem) 50% 0 / 3rem 1.5rem repeat-x;
+}
+
 .panel h2 {
   font-size: min(27vw, 14rem);
+  rotate: -4deg;
   margin-bottom: 0.15em;
 }
 
@@ -162,7 +219,7 @@ h1 {
 }
 
 .panel svg {
-  width: min(72vw, 44vh, 28rem);
+  width: min(66vw, 40vh, 28rem);
 }
 
 @media (min-height: 34rem) {
@@ -172,19 +229,22 @@ h1 {
   }
 }
 
-.when { background: var(--blue); color: var(--white); }
+.when { --panel: var(--blue); color: var(--white); }
+.when .cloud { fill: var(--orange); }
 .when .limb { stroke: var(--pink); stroke-width: 70; }
 .sun { fill: var(--yellow); }
 .rays { stroke: var(--yellow); stroke-width: 16; }
 
-.where { background: var(--yellow); }
+.where { --panel: var(--yellow); }
+.where .cloud { fill: var(--pink); }
 .tent { fill: var(--orange); stroke: var(--orange); stroke-width: 24; stroke-linejoin: round; }
 .stripe { fill: var(--white); }
 .door { fill: var(--ink); }
 .pole { stroke: var(--ink); stroke-width: 12; }
 .flag { fill: var(--blue); }
 
-.rsvp { background: var(--orange); }
+.rsvp { --panel: var(--orange); }
+.rsvp .cloud { fill: var(--yellow); }
 .envelope { fill: var(--white); }
 .flap { stroke: var(--ink); stroke-width: 14; }
 .heart { fill: var(--blue); }
@@ -211,7 +271,10 @@ h1 {
   }
 
   .panel h2 { font-size: min(16vw, 15rem); }
-  .panel svg { width: min(32vw, 70vh); }
+  .panel svg { width: min(30vw, 58vh); }
+
+  .duo .cloud { width: 100%; }
+  .s5 { display: none; }
 }
 
 /* Confetti pieces, added by script.js */
@@ -232,6 +295,7 @@ h1 {
   .char-a { animation: sway 1.6s ease-in-out infinite alternate; }
   .char-v { animation: sway 1.6s ease-in-out infinite alternate-reverse; }
   .eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+  .flower, .duo .cloud { animation: spin 40s linear infinite; }
   .spin { transform-origin: 200px 130px; animation: spin 24s linear infinite; }
   .flag { transform-box: fill-box; transform-origin: 0 50%; animation: flap 1.2s ease-in-out infinite alternate; }
   .heart { transform-box: fill-box; transform-origin: center; animation: beat 1.4s ease-in-out infinite; }

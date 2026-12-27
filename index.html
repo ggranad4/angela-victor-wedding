@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Angela &amp; Victor</title>
+  <meta name="description" content="Angela and Victor are getting married.">
+  <meta name="theme-color" content="#ffb0dd">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <h1>
+      <span class="angela">Angela</span>
+      <span class="and">and</span>
+      <span class="victor">Victor</span>
+    </h1>
+
+    <!-- The letter A stands on two legs, the letter V has its arms in the air -->
+    <button class="duo" type="button" aria-label="Throw confetti">
+      <svg viewBox="0 0 640 400" aria-hidden="true">
+        <g class="char char-a">
+          <path class="limb" d="M70 340 L170 90 L270 340"/>
+          <path class="belt" d="M121 258 H219"/>
+          <g class="eyes">
+            <circle cx="153" cy="96" r="15"/><circle cx="189" cy="96" r="15"/>
+            <circle class="pupil" cx="153" cy="96" r="7"/><circle class="pupil" cx="189" cy="96" r="7"/>
+          </g>
+          <path class="smile" d="M157 123 Q171 138 185 123"/>
+          <path class="shoe" d="M24 376 q0 -34 34 -34 h40 v34 Z M316 376 q0 -34 -34 -34 h-40 v34 Z"/>
+        </g>
+        <g class="char char-v">
+          <path class="leg" d="M452 310 V366 M488 310 V366"/>
+          <path class="shoe" d="M424 376 q0 -24 24 -24 h14 v24 Z M516 376 q0 -24 -24 -24 h-14 v24 Z"/>
+          <path class="limb" d="M370 60 L470 290 L570 60"/>
+          <circle class="hand" cx="366" cy="50" r="24"/><circle class="hand" cx="574" cy="50" r="24"/>
+          <g class="eyes">
+            <circle cx="452" cy="256" r="15"/><circle cx="488" cy="256" r="15"/>
+            <circle class="pupil" cx="452" cy="256" r="7"/><circle class="pupil" cx="488" cy="256" r="7"/>
+          </g>
+          <path class="smile" d="M456 283 Q470 298 484 283"/>
+        </g>
+      </svg>
+      <span class="hint">Tap us!</span>
+    </button>
+
+    <p class="lede">are getting married!</p>
+  </header>
+
+  <main>
+    <!-- EDIT: replace each "to be announced" line once it is confirmed -->
+    <section class="panel when">
+      <div>
+        <h2>When</h2>
+        <p>Date to be announced</p>
+      </div>
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <g class="spin"><path class="rays" d="M200 14 V50 M200 210 V246 M84 130 H120 M280 130 H316 M118 48 L143 73 M257 187 L282 212 M282 48 L257 73 M143 187 L118 212"/><circle class="sun" cx="200" cy="130" r="62"/></g>
+        <path class="limb" d="M80 150 L200 350 L320 150"/>
+      </svg>
+    </section>
+
+    <section class="panel where">
+      <div>
+        <h2>Where</h2>
+        <p>Venue to be announced</p>
+      </div>
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <path class="pole" d="M200 100 V22"/>
+        <path class="flag" d="M200 20 L272 46 L200 72 Z"/>
+        <path class="tent" d="M200 90 L370 370 H30 Z"/>
+        <path class="stripe" d="M200 90 L313 370 H255 Z M200 90 L87 370 H145 Z"/>
+        <path class="door" d="M200 220 L246 370 H154 Z"/>
+      </svg>
+    </section>
+
+    <section class="panel rsvp">
+      <div>
+        <h2>RSVP</h2>
+        <p>Details to be announced</p>
+      </div>
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <rect class="envelope" x="30" y="90" width="340" height="240" rx="26"/>
+        <path class="flap" d="M52 112 L200 236 L348 112"/>
+        <path class="heart" d="M200 292 C120 236 158 180 200 214 C242 180 280 236 200 292 Z"/>
+      </svg>
+    </section>
+  </main>
+</body>
+</html>

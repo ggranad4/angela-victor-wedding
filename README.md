@@ -1,4 +1,4 @@
-# Angela & Victor's wedding site
+# Victor & Angela's wedding site
 
 A plain HTML, CSS and JavaScript page with no build step. Open `index.html` in a browser to see it.
 
